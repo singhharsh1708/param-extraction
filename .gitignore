@@ -1,0 +1,7 @@
+# Application materials — not part of the code artifact
+report/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

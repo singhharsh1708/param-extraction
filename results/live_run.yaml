@@ -1,0 +1,56 @@
+# Unedited Opus 4.8 output from the frozen prompt over both snippets.
+
+parameters:
+  - name: CACHE_CAPACITY
+    description: >-
+      Total capacity of a cache. Fixed by the implementation.
+    type: integer
+    unit: bytes
+    category: implementation-defined-value
+    constraints: []
+    source: "Privileged Spec 19.3.1"
+    discoverability: >-
+      The execution environment provides software a means to discover
+      information about the caches and cache blocks in a system.
+    provenance:
+      trigger_phrase: "The capacity and organization of a cache and the size of a cache block are both implementation-specific"
+      confidence: high
+  - name: CACHE_ORGANIZATION
+    description: >-
+      Organization of a cache. An aggregate fixed by the implementation; the
+      text does not enumerate its sub-fields.
+    type: object
+    category: implementation-defined-value
+    constraints: []
+    source: "Privileged Spec 19.3.1"
+    discoverability: >-
+      The execution environment provides software a means to discover
+      information about the caches and cache blocks in a system.
+    provenance:
+      trigger_phrase: "The capacity and organization of a cache and the size of a cache block are both implementation-specific"
+      confidence: high
+  - name: CACHE_BLOCK_SIZE
+    description: >-
+      Size of a cache block, i.e. the contiguous naturally-aligned
+      power-of-two (or NAPOT) range of memory a cache block covers. Fixed by
+      the implementation.
+    type: integer
+    unit: bytes
+    category: implementation-defined-value
+    constraints:
+      - "Contiguous, naturally aligned power-of-two (or NAPOT) range of memory locations."
+      - "In the initial set of CMO extensions, shall be uniform throughout the system."
+    source: "Privileged Spec 19.3.1"
+    discoverability: >-
+      The execution environment provides software a means to discover
+      information about the caches and cache blocks in a system.
+    provenance:
+      trigger_phrase: "the size of a cache block are both implementation-specific"
+      confidence: high
+rejected_snippets:
+  - source: "Privileged Spec 2.1"
+    reason: >-
+      "By convention" the csr[11:8] accessibility encoding is described, but the
+      mapping is fixed and shown normatively in Table 1, so it is not left
+      implementation-defined; extraction of a bare convention is disallowed when
+      the value is also fixed in a normative table.

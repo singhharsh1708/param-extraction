@@ -1,0 +1,63 @@
+# Extracted by Claude Opus 4.8 from RISC-V Privileged ISA Manual 19.3.1 and 2.1.
+
+parameters:
+  - name: CACHE_CAPACITY
+    description: >-
+      Total data-storage capacity of a cache. Fixed by the implementation and
+      discovered by software at run time through the execution environment.
+      Discoverable/microarchitectural rather than a fixed ISA constant.
+    type: integer
+    unit: bytes
+    category: implementation-defined-value
+    constraints: []
+    source: "Privileged Spec 19.3.1"
+    discoverability: "the execution environment provides software a means to discover information about the caches and cache blocks"
+    provenance:
+      trigger_phrase: "The capacity and organization of a cache and the size of a cache block are both implementation-specific"
+      confidence: high
+
+  - name: CACHE_ORGANIZATION
+    description: >-
+      Aggregate structural organization of the cache. The specification identifies
+      it as implementation-specific but does not enumerate its constituent fields,
+      so it is kept as one composite parameter, to be decomposed if and when the
+      manual lists those fields.
+    type: object
+    category: implementation-defined-value
+    constraints:
+      - "Aggregate: sub-fields are not enumerated in this passage and are not invented here."
+    source: "Privileged Spec 19.3.1"
+    discoverability: "the execution environment provides software a means to discover information about the caches and cache blocks"
+    provenance:
+      trigger_phrase: "The capacity and organization of a cache and the size of a cache block are both implementation-specific"
+      confidence: high
+
+  - name: CACHE_BLOCK_SIZE
+    description: >-
+      Size of a cache block: a contiguous, naturally aligned power-of-two (NAPOT)
+      range of memory locations. Implementation-specific, discoverable, and
+      required to be uniform across the system under the initial CMO extensions.
+    type: integer
+    unit: bytes
+    category: implementation-defined-value
+    constraints:
+      - "Represents a contiguous, naturally aligned power-of-two (NAPOT) range of memory locations."
+      - "In the initial set of CMO extensions, shall be uniform throughout the system."
+    source: "Privileged Spec 19.3.1"
+    discoverability: "the execution environment provides software a means to discover information about the caches and cache blocks"
+    provenance:
+      trigger_phrase: "the size of a cache block are both implementation-specific"
+      confidence: high
+
+rejected_snippets:
+  - source: "Privileged Spec 2.1"
+    reason: >-
+      Fixed CSR-address encoding, normatively defined by Table 1, with no trigger
+      phrase ("may", "should", "optional", "implementation-defined/specific"). The
+      one near-miss is "By convention", but here it describes how the 12-bit
+      address space is allocated, not a per-implementation choice — the top-bit
+      read-only and privilege encoding are architectural for standard CSRs — so it
+      does not qualify as a soft, deviable parameter. The genuinely
+      implementation-defined item in this area (which CSRs are actually
+      implemented within the 4,096-entry space) is not stated with a trigger
+      phrase in this passage and is therefore not extracted from it.
